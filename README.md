@@ -32,6 +32,7 @@ figures/        scripts that redraw Figures 1–3 from results/ (outputs are com
 data/           labels and splits made for this study (see data/README.md)
 results/        result tables read by the figure scripts and quoted in the paper (see results/README.md)
 protocols/      dated decision rules written before each result, with their amendments
+legacy_2022/    original YOLOv4 notebook of the first study (Salahin et al., 2023, SSRN preprint)
 audit/          reproduction of the 90.7 % AP50 reported in the earlier version, and its source
 ```
 
@@ -89,7 +90,7 @@ mkdir -p work && cd work
 | §5.4 | vision–language second look | `python ../src/vlm2_targets.py`, Kaggle job `vlm_gap` |
 | §3.4, §5.5 | highway labels, training, test, usability check | `make_hw_packages.py` → `make_hw_labels.py` → `make_hw_train.py` → `hw_test_predict.py` → `hw_score_test.py`; usability check: `usab_features.py` → `hw_usability.py` |
 | §5.5 | highway map, canopy, heat ranking | `hw_horizon.py`, `hw_map.py`, `chm_corridor.py`, `lst_corridor.py`, `hw_outputs.py` |
-| Figs. 1–3 | figures from `results/` | `python ../figures/make_fig_overview.py` (needs the images), `make_fig_validation.py`, `make_fig_highway.py` |
+| Figs. 1–3 | figures from `results/` | `python ../figures/make_fig_overview.py` (needs the images), `make_fig_validation.py`, `make_fig_highway.py`; then `make_licensed_figs.py` replaces the street-view panels |
 
 Kaggle jobs are built with
 
@@ -114,6 +115,5 @@ See [`CITATION.cff`](CITATION.cff). Please also cite the Pasadena Urban Trees be
 ## Licence
 
 Code: MIT ([`LICENSE`](LICENSE)). Labels and results made for this study: CC BY 4.0 (see [`data/README.md`](data/README.md)).
-The Bangladesh street-view image set is not stored in this repository; it is in the Kaggle data set linked above. Some
-figures here show excerpts of Google Street View images (© Google), which are not covered by the MIT or CC BY licences.
-Mapillary photos are CC BY-SA 4.0 by their contributors.
+The figures in `figures/` contain no Google Street View images. Fig. 1 and Fig. 3 use a field photo by the authors and
+Mapillary photos by the contributors tayefbarikoi and AlaulKarim. Mapillary photos are CC BY-SA 4.0 by their contributors.
