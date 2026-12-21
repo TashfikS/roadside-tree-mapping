@@ -54,7 +54,7 @@ GPU training runs on Kaggle (free tier); everything else runs on a laptop CPU.
 
 | Data | Where to get it | Environment variable |
 |---|---|---|
-| Bangladesh street-view images, boxes, field photos | [Kaggle: roadside-trees-of-bangladesh-street-view](https://www.kaggle.com/datasets/tashfiksalehin/roadside-trees-of-bangladesh-street-view) | `BD_DATASET_DIR`, `FIELD_PHOTO_DIR` |
+| Bangladesh street-view images | not public: Google Street View screenshots (© Google). Our boxes, trunk points and split are in `data/` | `BD_DATASET_DIR`, `FIELD_PHOTO_DIR` (field photos, not public) |
 | Pasadena Urban Trees (panoramas, inventory, evaluator) | from the benchmark authors (Wegner et al., 2016; Branson et al., 2018) | `PASADENA_DIR` (folder containing `PasadenaUrbanTrees/` and `PythonAPI/`) |
 | Mapillary photos (Pasadena and highway) | Mapillary API v4; image ids are in `data/highway_photos.csv` | `MAPILLARY` (API token), `HIGHWAY_PHOTO_DIR` |
 | Canopy height (Meta/WRI, 1 m, v2) | read remotely by `src/chm_corridor.py` | – |
@@ -115,5 +115,5 @@ See [`CITATION.cff`](CITATION.cff). Please also cite the Pasadena Urban Trees be
 ## Licence
 
 Code: MIT ([`LICENSE`](LICENSE)). Labels and results made for this study: CC BY 4.0 (see [`data/README.md`](data/README.md)).
-The figures in `figures/` contain no Google Street View images. Fig. 1 and Fig. 3 use a field photo by the authors and
+Google Street View images belong to Google and are not redistributed; the figures in `figures/` contain none. Fig. 1 and Fig. 3 use a field photo by the authors and
 Mapillary photos by the contributors tayefbarikoi and AlaulKarim. Mapillary photos are CC BY-SA 4.0 by their contributors.
