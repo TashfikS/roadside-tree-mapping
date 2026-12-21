@@ -1,8 +1,7 @@
 # Data made for this study
 
-All files are released under CC BY 4.0. Images are not included: the Bangladesh street-view images are in the
-[Kaggle data set](https://www.kaggle.com/datasets/tashfiksalehin/roadside-trees-of-bangladesh-street-view), and the
-Mapillary photos can be downloaded by id through the Mapillary API (CC BY-SA 4.0, contributor names in `creator`).
+All files are released under CC BY 4.0. Images are not included: the Bangladesh street-view
+images are Google Street View screenshots (© Google) and are not redistributed. The Mapillary photos can be downloaded by id through the Mapillary API (CC BY-SA 4.0, contributor names in `creator`).
 
 | File | Content | Paper |
 |---|---|---|
