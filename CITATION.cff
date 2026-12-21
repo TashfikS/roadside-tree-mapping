@@ -5,7 +5,7 @@ type: software
 license: MIT
 repository-code: "https://github.com/TashfikS/roadside-tree-mapping"
 authors:
-  - family-names: Salehin
+  - family-names: Salahin
     given-names: S.M. Tasfik Us
   - family-names: Mehnaz
     given-names: Fatema
@@ -17,9 +17,9 @@ authors:
     given-names: Md Shahriar
 preferred-citation:
   type: article
-  title: "Validated roadside tree and planting-gap maps from street-level images: trunk-base geolocation and an application to the Dhaka–Chattogram highway"
+  title: "Validated roadside tree and planting-gap maps from street-level images using camera-height geometry, and a transfer test with crowd-sourced photos of the Dhaka–Chattogram highway"
   authors:
-    - family-names: Salehin
+    - family-names: Salahin
       given-names: S.M. Tasfik Us
     - family-names: Mehnaz
       given-names: Fatema

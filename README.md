@@ -2,9 +2,10 @@
 
 Code, labels, protocol files and results for the paper
 
-> **Validated roadside tree and planting-gap maps from street-level images: trunk-base geolocation and an application to the Dhaka–Chattogram highway.**
-> S.M. Tasfik Us Salehin, Fatema Mehnaz, Anima Zaman, Kanak Barua, Md Shahriar Mahbub.
-> Department of Computer Science and Engineering, Ahsanullah University of Science and Technology, Dhaka.
+> **Validated roadside tree and planting-gap maps from street-level images using camera-height geometry, and a transfer test with crowd-sourced photos of the Dhaka–Chattogram highway.**
+> S.M. Tasfik Us Salahin, Fatema Mehnaz, Anima Zaman, Kanak Barua, Md Shahriar Mahbub.
+> Independent researchers, Dhaka, Bangladesh (first four authors); Department of Computer Science and Engineering,
+> Ahsanullah University of Science and Technology, Dhaka, Bangladesh (Md Shahriar Mahbub).
 
 ![Data, method and answer keys at a glance](figures/fig_overview.png)
 
@@ -16,7 +17,7 @@ the empty kerb length between trees. Every output is checked against an independ
 |---|---|---|
 | Tree detection (Bangladesh, 1,765 images, route-grouped split) | human boxes | AP50 0.61–0.65 (trained detectors) |
 | Trunk-base point | reviewed reference points | 20–22 px vs 53–60 px for the box bottom |
-| Map positions (Pasadena test area) | 10,662 city-inventory records | AP@4 m 0.640 (95 % interval 0.568–0.690) |
+| Map positions (Pasadena test area) | 10,662 city-inventory records | AP@4 m 0.640 (95 % interval 0.573–0.688) |
 | Distance from one phone photo (Bangladesh) | 22 ARuler field measurements | median error 2.3 m (1.4 m after scale correction) |
 | Planting gaps (Pasadena) | city inventory | 49 % of flagged length truly empty (17 % by chance) |
 | Highway transfer (Mapillary photos) | 356 marked trees | 59 % found → tree density per km (rule fixed in advance) |
@@ -113,4 +114,6 @@ See [`CITATION.cff`](CITATION.cff). Please also cite the Pasadena Urban Trees be
 ## Licence
 
 Code: MIT ([`LICENSE`](LICENSE)). Labels and results made for this study: CC BY 4.0 (see [`data/README.md`](data/README.md)).
-Street-view imagery is not redistributed here; Mapillary photos are CC BY-SA 4.0 by their contributors.
+The Bangladesh street-view image set is not stored in this repository; it is in the Kaggle data set linked above. Some
+figures here show excerpts of Google Street View images (© Google), which are not covered by the MIT or CC BY licences.
+Mapillary photos are CC BY-SA 4.0 by their contributors.
