@@ -48,12 +48,16 @@ def fake_get(self, url, timeout=None, params=None, headers=None):
         nx = f'https://api.data.amsterdam.nl{u.path}?' + up.urlencode({**q, 'page': k + 1}) if k * 900 < len(m) else None
         return R({'_links': dict(next=dict(href=nx)), 'count': len(m), '_embedded': dict(panoramas=[dict(pano_id=r.pano, timestamp=r.date + 'T10:00:00Z', geometry=dict(type='Point', coordinates=[r.lon, r.lat, 0.0]), heading=0.0, pitch=0.0, roll=0.0, _links=dict(equirectangular_small=dict(href=f'https://t1.data.amsterdam.nl/panorama/2025/{r.pano}/panorama_2000.jpg'))) for r in e.itertuples()])})
     if 'stamgegevens' in u.path:
-        assert headers['Accept-Crs'] == 'EPSG:4326'; c = next(k for k in ID if ID[k] == q['gbdBuurtId']); m = T[T.nb == c]; k = int(q['page']); e = m.iloc[(k - 1) * 1000:k * 1000]
-        return R({'_embedded': dict(stamgegevens=[dict(id=int(r.id), geometrie=dict(type='Point', coordinates=[r.lon, r.lat]), typeObject=r.kind, jaarVanAanleg=int(r.year), boomhoogteklasseActueel=r.height, soortnaam='Ulmus', stamdiameterklasse=None, standplaats=None) for r in e.itertuples()])})
+        assert headers['Accept-Crs'] == 'EPSG:4326'; c = next(k for k in ID if ID[k] == q['gbdBuurtId']); m = T[T.nb == c]; k = int(q['page'])
+        if c == allnb[0]: m = pd.concat([m] * (1000 // len(m) + 1)).iloc[:1000]                # exactly one full page, as in neighbourhood TJ01
+        e = m.iloc[(k - 1) * 1000:k * 1000]
+        if k > 1 and len(e) == 0: return R({'title': 'Not found.', 'detail': 'Invalid page.', 'status': 404}, code=404)
+        return R({'_links': {'self': {'href': 'x'}, **({'next': {'href': 'x'}} if k * 1000 < len(m) else {})}, '_embedded': dict(stamgegevens=[dict(id=int(r.id), geometrie=dict(type='Point', coordinates=[r.lon, r.lat]), typeObject=r.kind, jaarVanAanleg=int(r.year), boomhoogteklasseActueel=r.height, soortnaam='Ulmus', stamdiameterklasse=None, standplaats=None) for r in e.itertuples()])})
     if 'kapenherplant' in u.path:
         k = int(q['page']); e = FEL.iloc[(k - 1) * 1000:k * 1000]; z = lambda v: None if pd.isna(v) else v
-        return R({'_embedded': dict(kapenherplant=[dict(id=9, geometrie=dict(type='Point', coordinates=[r.lon, r.lat]), boomId=int(r.boomId), boomNieuwId=None, boommaatregelBesluit=r.decision, kapmaatregelDatumUitgevoerd=z(r.kapmaatregelDatumUitgevoerd), kapDatumToezicht=None, plantmaatregelDatumUitgevoerd=None, plantenDatumToezicht=None) for r in e.itertuples()])})
+        return R({'_links': {'self': {'href': 'x'}, **({'next': {'href': 'x'}} if k * 1000 < len(FEL) else {})}, '_embedded': dict(kapenherplant=[dict(id=9, geometrie=dict(type='Point', coordinates=[r.lon, r.lat]), boomId=int(r.boomId), boomNieuwId=None, boommaatregelBesluit=r.decision, kapmaatregelDatumUitgevoerd=z(r.kapmaatregelDatumUitgevoerd), kapDatumToezicht=None, plantmaatregelDatumUitgevoerd=None, plantenDatumToezicht=None) for r in e.itertuples()])})
     if u.netloc == 't1.data.amsterdam.nl':
+        if rng2.random() < 0.005: CALLS['empty photos'] = CALLS.get('empty photos', 0) + 1; return R(content=b'')
         n = NUM[u.path.split('/')[-2]]; im = np.full((1000, 2000, 3), 90, np.uint8); im[:60] = [20 + 8 * (n // 27 ** 2 % 27), 20 + 8 * (n // 27 % 27), 20 + 8 * (n % 27)]; im[80:140, 990:1010] = 255; return R(content=cv2.imencode('.jpg', im, [1, 95])[1].tobytes())
     if u.netloc == 'github.com': return R(content=open(os.path.join(HERE, '..', 'weights', 'pasadena_retrained_student.pt'), 'rb').read())
     raise AssertionError('unexpected address ' + url)
