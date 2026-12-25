@@ -121,5 +121,5 @@ See [`CITATION.cff`](CITATION.cff). Please also cite the Pasadena Urban Trees be
 ## Licence
 
 Code: MIT ([`LICENSE`](LICENSE)). Labels and results made for this study: CC BY 4.0 (see [`data/README.md`](data/README.md)).
-Google Street View images belong to Google and are not redistributed; the figures in `figures/` contain none. Fig. 1 and Fig. 3 use a field photo by the authors and
-Mapillary photos by the contributors tayefbarikoi and AlaulKarim. Mapillary photos are CC BY-SA 4.0 by their contributors.
+Google Street View images belong to Google and are not redistributed; no figure here contains one. `figures/fig_overview` and Figure 1 of the paper use a field photo
+by the authors and Mapillary photos by the contributors tayefbarikoi and AlaulKarim (CC BY-SA 4.0). Figure 1 also uses a street photo of the City of Amsterdam (CC BY 4.0).
