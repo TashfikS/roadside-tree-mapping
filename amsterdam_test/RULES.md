@@ -130,3 +130,11 @@ Before the run the scoring code saw made-up data only. On the same input it give
 street sides as the Pasadena code and the same score for the published Pasadena map (AP@4 m 0.640, recall 0.851). It passes
 23 cases of the tree-state rules, and when the whole job is run against imitated web services it returns the known answers
 of a made-up city.
+
+## Amendments
+**1. 25 December 2026, 12:30 (Dhaka time).** The first run of the job stopped after three minutes: while the tree register was
+being downloaded, the city's server sent one reply that was not data. Seen by then: the counts in the log (183.4 km of test
+street; 85,547 photos on the sampled streets, 38,226 of them left after thinning, 16,655 of these in the test
+neighbourhoods). No photo had been downloaded and no detector had been run. The job now asks again after such a reply.
+No rule, setting, sample or scoring code was changed. New checksum of `train.py`:
+`afd56e4087a25f89c5b59fcf4cc63c7254f7ec88dca187334c2c7a4f0125f180`.

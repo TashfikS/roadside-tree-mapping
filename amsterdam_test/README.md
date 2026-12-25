@@ -15,7 +15,7 @@ Results will be added here whatever they show.
 | `test/` | tests on made-up data |
 
 ```bash
-sha256sum job/train.py src/*.py job/neighbourhoods.json     # compare with section 12 of RULES.md
+sha256sum job/train.py src/*.py job/neighbourhoods.json     # compare with section 12 and the amendments in RULES.md
 python test/test_state.py                                   # rules for trees felled or planted around the photo days
 python test/test_same_as_pasadena.py ..                     # same answers as the Pasadena code on the same input
 python test/run_fake_job.py                                 # whole job against imitated web services (needs torch, ultralytics,
