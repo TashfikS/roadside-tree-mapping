@@ -1,0 +1,60 @@
+{
+ "rule": "Same order as in neighbourhoods.json (SHA-256 of 'amsterdam-2025|' + code within each district): ranks 12 to 16 are the test of amendment 4. Setup: the same eight. Training: KD10, left out in section 1, only so that the job runs unchanged.",
+ "codes": {
+  "test": [
+   "AA05",
+   "AA06",
+   "AB07",
+   "AH03",
+   "AK01",
+   "EA02",
+   "ED02",
+   "EH01",
+   "EL02",
+   "EQ01",
+   "FA02",
+   "FC02",
+   "FL02",
+   "FP02",
+   "FQ07",
+   "KA02",
+   "KA06",
+   "KE03",
+   "KP01",
+   "KQ03",
+   "MD02",
+   "MF02",
+   "MH02",
+   "MH06",
+   "MM05",
+   "NA03",
+   "NC03",
+   "NE02",
+   "NG01",
+   "NG02",
+   "SB03",
+   "SB04",
+   "SC03",
+   "SC04",
+   "SE04",
+   "TB01",
+   "TC02",
+   "TE02",
+   "TJ01",
+   "TJ02"
+  ],
+  "setup": [
+   "AK04",
+   "EG01",
+   "FE01",
+   "KD03",
+   "ME01",
+   "NB03",
+   "SA02",
+   "TG03"
+  ],
+  "train": [
+   "KD10"
+  ]
+ }
+}
