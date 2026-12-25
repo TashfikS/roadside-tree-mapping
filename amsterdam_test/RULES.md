@@ -257,3 +257,28 @@ New code and lists (SHA-256):
 | `job/run_second_test.py` | `9653b73e18fabb8c5f76c074e3d66abefbccd49b9d4976d057d20b47d297f805` |
 | `job/neighbourhoods_2.json` | `a6b3fd8985552b23655d55be7a8a26798f28de80e03be19fdd1dc597155a0e3b` |
 | `job_pasadena/pasadena_boxes.py` | `4b014c16c1f0e3303e4e69c52178e5dc2c0ba92ab43f73032b02a62dc38c13d6` |
+
+**5. 25 December 2026, 17:35. Result of the second test.** The run of amendment 4 ended at 16:51 (40 minutes; no photo missing; box
+directions agreed with the register in 0.60 of cases, against at most 0.05 after a turn). The labels were scored once, with
+`src/witness_test.py` as published. No rule, setting or code of the test was changed.
+
+| Mark | Required | Found (95 % interval) | |
+|---|---|---|---|
+| A | truly empty share of kerb labelled empty: lower limit above 70 % | 82.3 % (76.4 to 87.7) | met |
+| B | gain over map A: lower limit above 10 points | 19.3 points (15.1 to 24.7) | met |
+| C | at least 40 % of all truly empty kerb | 58.1 % (52.9 to 64.1) | met |
+| D | stated percentages within 10 points | empty -1.9, **unsure +10.3**, tree +1.1 | **missed** |
+
+Map A in the same 40 neighbourhoods (184 km of kerb): 63 % of what it calls empty is truly empty; lift 1.59 (1.42 to 1.79), so the
+first mark of section 7 is missed again; 66 % of 11,499 trees found; median error of Eq. (2) 0.082, against 0.202 for the
+Pasadena value; computed / surveyed distance 1.01.
+
+As expected beforehand, K is below 2 (1.27; 1.09 to 1.46), and the same length of kerb chosen by a model trained on the register of the 88
+seen neighbourhoods is hardly better (83.3 %; difference 1.0 point, 0.0 to 2.0).
+
+*Added after the result was known, and no part of the test:* why D was missed (the new neighbourhoods have 40 % of empty kerb instead of
+30 %; by Bayes' rule this alone turns the stated 36 % of unsure into 46 %, which is what was found); what each part of the rule
+contributes; the number of neighbourhoods in which the label beats map A (all 30 with at least 300 m labelled empty); the sizes of the
+trees behind false labels; and the dates of the satellite images (July 2018, April 2019 and September 2019 in the sampled
+neighbourhoods). These come from `src/summary_tables.py`, which writes `results/parts.csv`, `results/per_unit.csv` and
+`results/extra.json`.
