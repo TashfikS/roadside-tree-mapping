@@ -132,9 +132,19 @@ street sides as the Pasadena code and the same score for the published Pasadena 
 of a made-up city.
 
 ## Amendments
-**1. 25 December 2026, 12:30 (Dhaka time).** The first run of the job stopped after three minutes: while the tree register was
+**1. 25 December 2026, 12:27 (Dhaka time).** The first run of the job stopped after three minutes: while the tree register was
 being downloaded, the city's server sent one reply that was not data. Seen by then: the counts in the log (183.4 km of test
 street; 85,547 photos on the sampled streets, 38,226 of them left after thinning, 16,655 of these in the test
 neighbourhoods). No photo had been downloaded and no detector had been run. The job now asks again after such a reply.
 No rule, setting, sample or scoring code was changed. New checksum of `train.py`:
 `afd56e4087a25f89c5b59fcf4cc63c7254f7ec88dca187334c2c7a4f0125f180`.
+
+**2. 25 December 2026, 12:41.** The second run stopped at the same step: one neighbourhood (TJ01) has exactly 1,000 register
+trees, and the job asked for a second page that does not exist. Seen by then: the same counts as before; no photo had been
+downloaded. The job now follows the server's own page links, and it asks again for a photo that arrives empty. No rule,
+setting, sample or scoring code was changed. New checksum of `train.py`:
+`76e134ff3da9c954606d0ab7f42e2143a870333dfce5b40ae83f4ffd8b375327`.
+
+Before the next full run the job is rehearsed from start to end on the neighbourhoods that section 1 left out of the samples
+(test: KD06, KJ02, KJ03, KJ04, KJ05; setup: KD07, KJ06; training: KD10; only this list differs). What it finds there is no
+part of the test and changes no rule.
