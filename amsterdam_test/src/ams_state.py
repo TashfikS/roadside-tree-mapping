@@ -29,7 +29,8 @@ def photo_days(photo_xy, photo_date, xy, near=20.0):
 def first_date(df, cols):
     out = pd.Series(pd.NaT, index=df.index, dtype='datetime64[ns]')
     for c in cols:
-        if c in df: out = out.fillna(pd.to_datetime(df[c].astype('string').str[:10], errors='coerce').astype('datetime64[ns]'))
+        if c in df:                                                                  # a year such as 0024 is a typing error: no date
+            t = pd.to_datetime(df[c].astype('string').str[:10], errors='coerce'); out = out.fillna(t.where((t.dt.year >= 1900) & (t.dt.year <= 2100)).astype('datetime64[ns]'))
     return out
 
 
