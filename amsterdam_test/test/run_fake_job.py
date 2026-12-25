@@ -67,16 +67,34 @@ class Arr:
     def __init__(s, a): s.a = np.asarray(a, np.float32)
     def cpu(s): return s
     def numpy(s): return s.a
+def number(im): v = np.rint((np.median(im[8:40].reshape(-1, 3).astype(float), 0) - 20) / 8).astype(int); return int(v[0] * 729 + v[1] * 27 + v[2])
+def centre(im):                                                                      # bearing of the centre column, from the north mark
+    row = im[90].astype(float).mean(1); col = np.where(row > 200)[0]; col = np.unwrap(col / 1664 * 2 * np.pi).mean() / (2 * np.pi) * 1664 if len(col) else 0; return -((col - 832) / 1664 * 360)
 class YOLO:
-    def __init__(s, f): assert os.path.getsize(f) > 1e6
+    def __init__(s, f): assert os.path.getsize(f) > 1e6; s.better, s.f, s.cb = 'student' in f and 'amsterdam' in f, f, []
+    def add_callback(s, n, g): assert n == 'on_train_epoch_end'; s.cb.append(g)
+    def train(s, data, imgsz, epochs, patience, batch, seed, project, name, **k):
+        """Checks the training set against the made-up city: right photo behind every number, boxes on trees, roles kept apart."""
+        assert (imgsz, epochs, patience, batch, seed) == (1280, 40, 10, 8, 0); D = os.path.dirname(data); q = pd.read_csv(W + '/out/photos.csv.gz', dtype={'pano': str}).set_index('pid'); near = tot = 0
+        for part, role in (('train', 'train'), ('val', 'setup')):
+            fs = sorted(os.listdir(f'{D}/images/{part}')); assert len(fs) > 50 and len(fs) == len(os.listdir(f'{D}/labels/{part}'))
+            for f in fs[::7]:
+                i = int(f[:-4]); im = cv2.imread(f'{D}/images/{part}/{f}'); assert im.shape == (832, 1664, 3) and q.role[i] == role; n = number(im); assert M.pano[n] == q.pano[i]
+                assert abs((centre(im) - q.yaw[i] + 180) % 360 - 180) < 1.0
+                for l in open(f'{D}/labels/{part}/{i}.txt'):
+                    c, x, y, w, h = map(float, l.split()); az = (x - .5) * 360 + q.yaw[i] + q.north[i]; d = X[KD.query_ball_point((q.x[i], q.y[i]), 24.0)] - (q.x[i], q.y[i]); tot += 1
+                    near += bool(len(d)) and bool((np.abs((np.degrees(np.arctan2(d[:, 0], d[:, 1])) - az + 180) % 360 - 180) < 4).any())
+        CALLS['training'] = dict(train=len(os.listdir(f'{D}/images/train')), val=len(os.listdir(f'{D}/images/val')), boxes_checked=tot, on_a_tree=round(near / tot, 3)); assert near / tot > .97
+        for e in range(5):
+            t = types.SimpleNamespace(epoch=e, stop=False); [g(t) for g in s.cb]; assert not t.stop
+        os.makedirs(f'{project}/{name}/weights', exist_ok=True); shutil.copy(s.f, f'{project}/{name}/weights/best.pt'); open(f'{project}/{name}/results.csv', 'w').write('epoch\n')
     def predict(s, ims, imgsz, conf, iou, device, verbose):
         out = []
         for im in ims:
-            assert im.shape == (832, 1664, 3) and imgsz == 1280 and conf == 0.05 and iou == 0.5; v = np.rint((np.median(im[8:40].reshape(-1, 3).astype(float), 0) - 20) / 8).astype(int); n = v[0] * 729 + v[1] * 27 + v[2]; q = M.iloc[n]
-            row = im[90].astype(float).mean(1); col = np.where(row > 200)[0]; col = np.unwrap(col / 1664 * 2 * np.pi).mean() / (2 * np.pi) * 1664 if len(col) else 0; yaw = -((col - 832) / 1664 * 360)      # bearing of the centre column, from the north mark
+            assert im.shape == (832, 1664, 3) and imgsz == 1280 and conf == 0.05 and iou == 0.5; n = number(im); q = M.iloc[n]; yaw = centre(im)
             h = 2.2 if q.veh == 'A' else 2.7; B, C = [], []
             for j in KD.query_ball_point((q.x, q.y), 24.0):
-                if not OK[j] or rng.random() > .85: continue
+                if not (OK[j] or s.better) or rng.random() > .85: continue             # the retrained detector recognises every kind of tree
                 d = X[j] - (q.x, q.y); D = np.hypot(*d); az = math.degrees(math.atan2(*d)) - q.north - yaw + 180 + rng.normal(0, .4); x = (az % 360) / 360 * 1664; y = 416 + math.atan(h / D) * 832 / math.pi + rng.normal(0, 2.5); B.append((x - 60, 100, x + 60, y)); C.append(rng.uniform(.15, .9))
             out.append(types.SimpleNamespace(boxes=types.SimpleNamespace(xyxy=Arr(np.array(B).reshape(-1, 4)), conf=Arr(C))))
         return out
@@ -105,3 +123,7 @@ os.environ.update(AMS_OUT=W + '/out', AMS_TMP=W + '/tmp', AMS_TEST='1', AMS_CHM=
 print('made-up city:', len(M), 'photos,', len(T), 'trees; true share recognisable among standing trees', round(float(T[T.stood & (T.true_state == 'present')].found.mean()), 3), flush=True)
 exec(compile(open(W + '/job/train.py').read(), 'train.py', 'exec'), {'__name__': '__main__'})
 print('requests:', CALLS); print(sorted(os.listdir(W + '/out')))
+# second job, with the output of the first as its input
+build_job.build_b(W + '/job_b'); os.makedirs(W + '/out_b'); os.makedirs(W + '/tmp_b'); os.environ.update(AMS_IN=W + '/out', AMS_OUT=W + '/out_b', AMS_TMP=W + '/tmp_b')
+exec(compile(open(W + '/job_b/retrain.py').read(), 'retrain.py', 'exec'), {'__name__': '__main__'})
+print('training set:', CALLS['training']); print(sorted(os.listdir(W + '/out_b')), sorted(os.listdir(W + '/out_b/B')))
