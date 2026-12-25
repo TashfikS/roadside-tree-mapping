@@ -1,0 +1,3 @@
+City of Amsterdam, panorama API, CC BY 4.0. Views captured at 1040 x 832 px.
+photo_724.png  recording_2025-07-31_06-59-14_00724  https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-31_06-59-14_00724/?heading=327&fov=82&width=1500&aspect=1.25&horizon=0.45
+photo_728.png  recording_2025-07-31_06-59-14_00728  https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-31_06-59-14_00728/?heading=20&fov=56&width=1500&aspect=1.25&horizon=0.42
