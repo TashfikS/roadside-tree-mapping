@@ -148,3 +148,14 @@ setting, sample or scoring code was changed. New checksum of `train.py`:
 Before the next full run the job is rehearsed from start to end on the neighbourhoods that section 1 left out of the samples
 (test: KD06, KJ02, KJ03, KJ04, KJ05; setup: KD07, KJ06; training: KD10; only this list differs). What it finds there is no
 part of the test and changes no rule.
+
+**3. 25 December 2026, 13:12.** The code of the second step (section 10) is added: `job_retrain/retrain.py`, checksum
+`d3a77a2baaa727568436c321a3cb4b83948ec4c5a52ca5c5e4201fd529327be9`.
+It was written while the full run was going on, before any of its results had been looked at. Seen by then: of the full run,
+only the number of photos and that it passed the check of section 9; and the results of the rehearsal of amendment 2, which
+ran to the end without a change to the code (five left-out neighbourhoods, 19 km of kerb, 1,560 trees): 84 % of the trees
+found; empty kerb at 12 m: 89 % found, 34 % of the flagged kerb truly empty, lift 2.6 (2.2 to 3.1); median error of Eq. (2)
+0.135 against 0.051 for the Pasadena value, so not useful there; computed/surveyed distance 1.03. Points that section 10
+left open: the distance of 15, 12 or 10 m is settled on the training photos and used for the setup photos too; other
+training settings are those of the Pasadena retraining; the camera height is measured again from the boxes of the new
+detector; only the test neighbourhoods are mapped.

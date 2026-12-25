@@ -8,17 +8,18 @@ Results will be added here whatever they show.
 |---|---|
 | `RULES.md` | sample, settings, outcomes and pass marks; checksums of the code |
 | `job/train.py`, `job/kernel-metadata.json` | the complete Kaggle job (one GPU, no data set needed) |
-| `run.sh` | starts the job with the Kaggle CLI, waits and downloads the results; for another account change the user name in `run.sh` and `job/kernel-metadata.json` |
+| `job_retrain/retrain.py`, `job_retrain/kernel-metadata.json` | second step: the detector retrained on Amsterdam photos; needs the output of the first job |
+| `run.sh` | starts the first job with the Kaggle CLI, waits and downloads the results; for another account change the user name in `run.sh` and `job/kernel-metadata.json` |
 | `src/` | mapping (`ams_lib.py`), state of each register tree on the photo days (`ams_state.py`), scoring (`ams_score.py`) |
-| `job/amsterdam_transfer.py`, `job/build_job.py` | template of the job and the script that writes `train.py` from it: `python job/build_job.py job` |
+| `job/amsterdam_transfer.py`, `job/amsterdam_retrain.py`, `job/build_job.py` | templates of the two jobs and the script that writes `train.py` and `retrain.py` from them |
 | `job/neighbourhoods.json`, `job/sample_frame.csv` | the drawn neighbourhoods and the list they were drawn from |
 | `test/` | tests on made-up data |
 
 ```bash
-sha256sum job/train.py src/*.py job/neighbourhoods.json     # compare with section 12 and the amendments in RULES.md
+sha256sum job/train.py job_retrain/retrain.py src/*.py job/neighbourhoods.json   # compare with section 12 and the amendments in RULES.md
 python test/test_state.py                                   # rules for trees felled or planted around the photo days
 python test/test_same_as_pasadena.py ..                     # same answers as the Pasadena code on the same input
-python test/run_fake_job.py                                 # whole job against imitated web services (needs torch, ultralytics,
+python test/run_fake_job.py                                 # both jobs against imitated web services (needs torch, ultralytics,
                                                             # rasterio, and the released detector in weights/)
 ```
 
