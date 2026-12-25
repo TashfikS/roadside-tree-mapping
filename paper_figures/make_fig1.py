@@ -17,7 +17,7 @@ sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), SRC]; import second_
 from style import *
 
 # ------------------------------------------------------------------ data
-D = W.amsterdam(FIRST, 'test', CAN); net, K = D['net'], D['K']; lab = W.labels(K, D['trees'], D['boxes'], D['C']); K = K.assign(label=lab.label.values, old=lab.old.values)
+D = W.amsterdam(FIRST, 'test', CAN); net, K = D['net'], D['K']; lab = W.labels(K, D['trees'], D['boxes'], D['C']); K = K.assign(label=lab.label.values, old=lab.old.values)[W.reference(K, D['states'], W.S_MAIN)[1]]   # only kerb that the city's records can check
 ph, det, ch, _, _ = Q.load(FIRST); reg = D['states'][D['states'].state == 'present']; mapped = D['trees'][D['trees'].n_views >= 2]
 P = {k: ph[ph.pano == f'recording_2025-07-31_06-59-14_00{k}'].iloc[0] for k in (724, 728)}; T = reg.set_index('id')
 Z = np.load(STRIPS); HE, IX = Z['heights'], Z['index']; off = np.r_[0, np.cumsum(IX[:, 2])]; strip = {(int(c), int(sd)): HE[off[i]:off[i + 1]] for i, (c, sd, n) in enumerate(IX)}
@@ -128,7 +128,7 @@ for x, w, k, do in ((xq[0], wq, 'tree', 'leave it'), (xq[1], xq[2] + wq - xq[1],
     bg.add_patch(Rectangle((x, yl), w, hl, fc=COL[k], ec='none')); bg.text(x + w / 2, yl + hl / 2 + .003, k, color='w' if k == 'unsure' else 'k', fontsize=9, fontweight='bold', ha='center', va='center'); bg.text(x + w / 2, yl + hl + .035, do, ha='center', va='top', fontsize=8)
 
 # ------------------------------------------------------------------ step 3: the map and what it changes
-y3 = 4.24; step(3, y3, 'Hand the map to the city'); chip(y3, 'OUT', 'tree, empty or unsure for every metre of kerb', '#8a5f00'); ym, hm, wm = y3 + .42, 1.725, 4.12; R3 = (118796, 118946, 485043, 485043 + 150 * hm / wm); ax = box(.004, ym, wm, hm)
+y3 = 4.24; step(3, y3, 'Hand the map to the city'); chip(y3, 'OUT', 'tree, empty or unsure for every metre of kerb', '#8a5f00'); ym, hm, wm = y3 + .42, 1.725, 4.12; R3 = (118835, 119015, 485058.6, 485058.6 + 180 * hm / wm); ax = box(.004, ym, wm, hm)
 for c in streets(ax, *R3, 5.5):
     for sd in (-1, 1): ax.add_collection(PolyCollection(cells(c, sd)[0], facecolor=CANOPY, edgecolor=CANOPY, lw=.15, zorder=0)); kerb(ax, c, sd, 'label', COL, 2.8)
 a = inside(reg, *R3); ax.scatter(a.x, a.y, s=20, facecolor='none', edgecolor='k', lw=.8, zorder=5); wedge(ax, 724, 327, 28, 9.5, 'a', 4.4, .2); wedge(ax, 728, 20, 24, 9.5, 'c', -4.6, -1.0); frame(ax, *R3)
