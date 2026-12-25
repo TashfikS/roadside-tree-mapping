@@ -31,13 +31,14 @@ for c in CH:
 M = pd.DataFrame(M, columns=['pano', 'date', 'x', 'y', 'veh']); M['lon'], M['lat'] = LL.transform(M.x.values, M.y.values); NUM = {k: i for i, k in enumerate(M.pano)}
 a, b = np.array(RD.transform(M.lon.values, M.lat.values + 1e-4)), np.array(RD.transform(M.lon.values, M.lat.values)); M['north'] = np.degrees(np.arctan2(a[0] - b[0], a[1] - b[1]))
 T['lon'], T['lat'] = LL.transform(T.x.values, T.y.values); T['nb'] = [inside(x, y) for x, y in zip(T.x, T.y)]; FEL['lon'], FEL['lat'] = LL.transform(FEL.x.values, FEL.y.values)
-CALLS = {}
+CALLS = {}; rng2 = np.random.default_rng(6)
 class R:
-    def __init__(s, js=None, content=None, code=200): s.status_code, s._j, s.content = code, js, content
-    def json(s): return json.loads(json.dumps(s._j))
+    def __init__(s, js=None, content=None, code=200, text=None): s.status_code, s._j, s.content, s.text = code, js, content, text
+    def json(s): return json.loads(json.dumps(s._j) if s.text is None else s.text)
 def fake_get(self, url, timeout=None, params=None, headers=None):
     u = up.urlsplit(url); q = {k: v[0] for k, v in up.parse_qs(u.query).items()}; q.update({k: str(v) for k, v in (params or {}).items()}); key = u.netloc + '/'.join(u.path.split('/')[:5]); CALLS[key] = CALLS.get(key, 0) + 1
     if rng.random() < 0.01: return R(code=503)                                       # a server that sometimes fails
+    if u.netloc.startswith('api.') and rng2.random() < 0.05: CALLS['broken replies'] = CALLS.get('broken replies', 0) + 1; return R(content=b'x', text='/* Aborted by OperationalError during rendering! */')
     if 'gebieden/buurten' in u.path: return R({'_embedded': {'buurten': [dict(code=c, identificatie=ID[c], naam=c, geometrie=dict(type='Polygon', coordinates=poly(c))) for c in allnb]}})
     if 'wegvakken' in u.path:
         assert q['gme_naam'] == 'Amsterdam' and q['crs'].endswith('28992'); k = int(q.get('cursor', 0)); nx = k + 700
