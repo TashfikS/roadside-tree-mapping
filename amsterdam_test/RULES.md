@@ -159,3 +159,101 @@ found; empty kerb at 12 m: 89 % found, 34 % of the flagged kerb truly empty, lif
 left open: the distance of 15, 12 or 10 m is settled on the training photos and used for the setup photos too; other
 training settings are those of the Pasadena retraining; the camera height is measured again from the boxes of the new
 detector; only the test neighbourhoods are mapped.
+
+**4. 25 December 2026, 16:07. A second witness for empty kerb, and a test of it in 40 new neighbourhoods.**
+
+*Seen by then.* Everything the first test produced (map A, 40 test neighbourhoods, 161 km of kerb):
+
+| Outcome of section 7 | Result (95 % interval) | Pass mark |
+|---|---|---|
+| 1. Empty kerb: found / truly empty / lift | 92 % (89 to 95) / 55 % (49 to 61) / 1.63 (1.46 to 1.85) | **missed** (1.46 is below 1.5) |
+| 2. Trees found | 67 % (62 to 72) of 10,890: trees per km only | rule applied |
+| 3. Median error of Eq. (2) | 0.098, against 0.217 for the Pasadena value | met |
+| 4. Computed / surveyed distance | 1.02 | met |
+
+So the photo map finds nearly all empty kerb, but almost half of what it calls empty holds a tree it missed. The registers of
+all 88 neighbourhoods and of both Pasadena areas, with the detector's boxes there, were then used to design what follows.
+They are no test of it.
+
+*Dropped.* Section 10 (retraining on Amsterdam) was not run and will not be: the authors decided so after seeing the results
+above, because the question is now what one fixed method can do in a city without local training. No map B exists.
+
+*The rule.* The photo map stays as it is. Each metre of kerb gets one of three labels, with S = 12 m as before:
+
+| Label | Condition |
+|---|---|
+| **tree** | a tree seen in two or more photos stands within S along that side (map A) |
+| **empty** | map A calls it empty, and both witnesses agree: no photo within 20 m shows even one doubtful box (score 0.05 or more) that falls within S on that side; and canopy of 3 m or more covers at most 10 % of the ground (S either way along the street, 1 to 12 m beside its line; one crown 6 m wide covers 11 %) |
+| **unsure** | the rest of what map A calls empty |
+
+Nothing is trained, no photo is looked at again, and code and settings are the same in Pasadena and Amsterdam. The register only
+checks the labels. The canopy is version 2 of the Meta/WRI map named in section 2. If photos miss a share F of the occupied
+kerb, canopy misses G, and both miss K x F x G, the odds that kerb on which both see nothing is truly empty are
+(1 - occ) / occ x E / (K x F x G), where occ is the occupied share and E the share of empty kerb on which both see nothing
+[Eq. (3)]. K = 1 if the two fail independently.
+
+*What it gives where it was designed* (no test):
+
+| | Pasadena validation | Pasadena test | Amsterdam, 40 test | Amsterdam, 40 training | Amsterdam, 8 setup |
+|---|---|---|---|---|---|
+| map A empty: truly empty | 45 % | 49 % | 55 % | 54 % | 61 % |
+| **empty**: truly empty (95 %) | 64 % (41 to 74) | 68 % (62 to 73) | 86 % (81 to 89) | 82 % (79 to 86) | 87 % (83 to 90) |
+| **empty**: share of kerb / of all empty kerb | 4 / 20 % | 10 / 39 % | 22 / 55 % | 19 / 59 % | 23 / 62 % |
+| **unsure**: truly empty | 40 % | 39 % | 36 % | 34 % | 39 % |
+| K | 4.1 | 2.9 | 1.05 | 1.30 | 1.54 |
+
+In Pasadena many trees are saplings that neither witness can see (15 % of the kerb labelled empty holds only trunks of 3 inches
+or less), and the errors of the two go together.
+
+*Also tried on the same data, and set aside:* percentages for every metre from a model without labels (it ordered the kerb nearly
+as well as a model trained on the register, AUC 0.88 against 0.92 in Amsterdam and 0.84 against 0.90 in Pasadena, but its
+percentages were too high, in Pasadena by almost 30 points); estimating both error rates from the agreement of the two
+witnesses alone; error rates learned in Pasadena and used in Amsterdam; a model trained on the register of one city and used
+in the other; canopy limits of 3 to 20 %, heights of 2, 3 and 5 m, windows of 8 and 12 m, and boxes up to 15, 20 and 25 m. The
+limits above are round numbers. When one of them is changed at a time (S of 8, 10 or 15 m, canopy limit of 5 or 20 %, height of
+2 or 5 m, boxes to 15 m only), the truly empty share of the kerb labelled empty stays between 81 and 88 % in the three Amsterdam
+samples and between 63 and 73 % in the Pasadena test area.
+
+*New sample.* Ranks 12 to 16 of the order fixed in section 3: 40 neighbourhoods, 213 km of street, 13,122 street trees
+(`job/neighbourhoods_2.json`). Of these neighbourhoods only the counts in `sample_frame.csv` have been seen: no photo, no
+detector result, no canopy and no position of a tree.
+
+*Run.* The job of amendment 2 without a change to its code (`train.py`, same checksum); `job/run_second_test.py` replaces only the
+line that lists the neighbourhoods. The setup neighbourhoods are the same eight; KD10, left out in section 1, stands in for the
+training neighbourhoods so that the job runs as it is. The labels are scored once, with `src/witness_test.py`.
+
+*Pass marks* (S = 12 m; 95 % intervals from 2,000 resamples of whole neighbourhoods):
+- **A.** Kerb labelled empty: lower limit of the truly empty share above 70 %.
+- **B.** Gain over what map A calls empty: lower limit above 10 points.
+- **C.** Kerb labelled empty holds at least 40 % of all truly empty kerb.
+- **D.** The percentages stated beforehand hold within 10 points: empty 84 %, unsure 36 %, tree 4 % truly empty (measured in the
+  88 neighbourhoods already seen).
+
+*Reported without a pass mark:*
+- K (we expect less than 2).
+- Truly empty share of the same length of kerb when it is chosen by a model trained on the register of the 88 seen
+  neighbourhoods (gradient boosting on 12 measures from the same photos and canopy; we expect a difference of less than 5 points),
+  by distance from any box, and by canopy alone.
+- Empty kerb per neighbourhood from the three stated percentages, against map A: mean error, correlation, and how many of the 10
+  emptiest neighbourhoods are among the 10 emptiest of the register.
+- Stretches of empty kerb by length; places planted after the photos and vacant places by label. In the seen neighbourhoods
+  most of these places are single trees missing between others and fall under unsure, not under empty.
+- Spacings of 8, 10 and 15 m; canopy limits of 5 and 20 %, heights of 2 and 5 m, boxes to 15 m only.
+- The four outcomes of section 7 for map A in the new neighbourhoods.
+
+*Repair.* One felling date in the register has the year 0024; newer versions of pandas stop at it. `ams_state.py` now treats
+dates outside 1900 to 2100 as missing, as the Kaggle run already did. All 537 numbers of the first test come out the same.
+
+New code and lists (SHA-256):
+
+| File | Checksum |
+|---|---|
+| `src/second_witness.py` | `d5eeddd04e90efdbc9c4b31dc638695fa6e81a3a1bb01effae9e1977332ef675` |
+| `src/witness_test.py` | `825e6dd5aa4b49ec5bdb55e75342f51f6e413c0695a6d97b7bb68a843d5b6b23` |
+| `src/ams_state.py` | `3d8095aefdab50871bfbbb4268cd33cd6db5fffd7b1c2266b7153d7d2c31a6cb` |
+| `src/canopy_table.py` | `74536aadb937a733dbad1598ff8d21619b704fe50c6184b04105802986de2667` |
+| `src/pasadena_tables.py` | `7a98970bb5ccc4b49cc5f9f29625c8cb585187ce1fad7b13fe3db73a2e848c91` |
+| `src/pasadena_witness.py` | `a1526855947d9f15a1333233204acce1d24f1ee056b26bc69e71e9a31fb87ef1` |
+| `job/run_second_test.py` | `9653b73e18fabb8c5f76c074e3d66abefbccd49b9d4976d057d20b47d297f805` |
+| `job/neighbourhoods_2.json` | `a6b3fd8985552b23655d55be7a8a26798f28de80e03be19fdd1dc597155a0e3b` |
+| `job_pasadena/pasadena_boxes.py` | `4b014c16c1f0e3303e4e69c52178e5dc2c0ba92ab43f73032b02a62dc38c13d6` |
