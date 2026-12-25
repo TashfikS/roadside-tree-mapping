@@ -8,6 +8,7 @@
 | `seen_test.json`, `seen_train.json`, `seen_setup.json` | the three labels in the 88 neighbourhoods on which they were designed (no test) |
 | `pasadena.json` | the three labels in the validation and test areas of Pasadena (also used for the design) |
 | `parts.csv`, `per_unit.csv`, `extra.json` | what each part of the rule contributes in every sample; metres per label and neighbourhood; numbers added after the second test |
+| `frame_without_records.json` | the three labels on street sides chosen in other ways: with a mapped tree, with a mapped and a recorded tree, with recorded trees that were all missed, and every photographed side (added after the second test) |
 
 `S12` is the main spacing of 12 m; `S8`, `S10`, `S15`, `canopy_*` and `photos_to_15m` change one setting at a time. In these files `old_*` is the
 photo map, `empty_*`, `unsure_*` and `tree_*` are the three labels, `*_kerb` is the share of the kerb examined, `*_truly_empty` the share that is
