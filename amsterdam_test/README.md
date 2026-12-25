@@ -16,6 +16,7 @@ Two tests: **(1)** the Pasadena map, unchanged, in 40 neighbourhoods (sections 1
 | Photo map: share of all empty kerb it finds | 92 % | 95 % |
 | **Labelled empty** (photos and satellite both silent): truly empty | designed here: 86 % | **82 % (76 to 88)** |
 | Labelled empty: share of all empty kerb | 55 % | 58 % |
+| Labelled empty, on street sides chosen without any record (looked at afterwards): truly empty | 90 % | 92 % (88 to 94) |
 | Labelled unsure: truly empty | 36 % | 46 % |
 | Trees found | 67 % of 10,890 | 66 % of 11,499 |
 | Computed / surveyed distance, no surveyed tree used | 1.02 | 1.01 |
@@ -38,6 +39,7 @@ three of four were met; the share of *unsure* kerb that is truly empty was 10.3 
 | `job/neighbourhoods.json`, `job/sample_frame.csv` | the drawn neighbourhoods and the list they were drawn from |
 | `results/` | results of both tests; [`results/README.md`](results/README.md) explains the files |
 | `src/summary_tables.py` | tables behind the figures, written after the second test |
+| `src/frame_without_records.py` | the labels on street sides chosen by the photo map instead of the register, written after the second test |
 | `test/` | tests on made-up data |
 
 ```bash
@@ -58,6 +60,7 @@ python src/witness_test.py NEW_OUTPUT FIRST_OUTPUT canopy_88.csv.gz     # the se
 python src/second_witness.py FIRST_OUTPUT test canopy_88.csv.gz         # the neighbourhoods the labels were designed on
 python src/pasadena_witness.py PASADENA_OUTPUT                          # Pasadena
 python src/summary_tables.py NEW_OUTPUT FIRST_OUTPUT canopy_88.csv.gz PASADENA_OUTPUT results   # parts.csv, per_unit.csv, extra.json
+python src/frame_without_records.py NEW_OUTPUT FIRST_OUTPUT canopy_88.csv.gz PASADENA_OUTPUT results/frame_without_records.json
 ```
 
 Comments in the code use two working names: `protocols/ams_prereg.md` is `RULES.md`, and `kaggle_jobs/templates/` is `job/`.

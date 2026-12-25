@@ -282,3 +282,8 @@ contributes; the number of neighbourhoods in which the label beats map A (all 30
 trees behind false labels; and the dates of the satellite images (July 2018, April 2019 and September 2019 in the sampled
 neighbourhoods). These come from `src/summary_tables.py`, which writes `results/parts.csv`, `results/per_unit.csv` and
 `results/extra.json`.
+
+*Added at 19:15, after the result was known, and no part of the test:* the same labels on street sides that are chosen without any
+record, that is, sides with at least one tree on the photo map instead of in the register. Of the kerb labelled *empty* there, 92 %
+(88 to 94) is truly empty in the 40 new neighbourhoods and 80 % (76 to 85) in the Pasadena test area; 90 % and 74 % if sides
+without any recorded tree are left out (`src/frame_without_records.py`, `results/frame_without_records.json`).
