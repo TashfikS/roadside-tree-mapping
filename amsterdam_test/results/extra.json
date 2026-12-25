@@ -1,0 +1,103 @@
+{
+ "share_of_empty_kerb": {
+  "seen": 0.3017959605719274,
+  "new": 0.3977524791231733
+ },
+ "stated": {
+  "empty": 0.8420696137789943,
+  "unsure": 0.35573305229682634,
+  "tree": 0.042819750011530835
+ },
+ "stated_after_change_of_share": {
+  "empty": 0.8906726078676792,
+  "unsure": 0.45759933757727683,
+  "tree": 0.06397973799226134
+ },
+ "measured": {
+  "empty": 0.8234428261543228,
+  "unsure": 0.4591085438399862,
+  "tree": 0.054084969519169954
+ },
+ "neighbourhoods_with_300_m_labelled_empty": 30,
+ "of_these_at_least_70_percent": 24,
+ "of_these_better_than_photo_map": 30,
+ "median_share": 0.8200225655136388,
+ "seen_88": {
+  "km": 353.961,
+  "by_chance": 0.3017959605719274,
+  "old_kerb": 0.5099799130412672,
+  "old_truly_empty": 0.5506362422651,
+  "old_found": 0.9304744252227963,
+  "empty_kerb": 0.20437844847313688,
+  "empty_truly_empty": 0.8420696137789943,
+  "empty_found": 0.5702557477720362,
+  "unsure_kerb": 0.30560146456813037,
+  "unsure_truly_empty": 0.35573305229682634,
+  "unsure_found": 0.36021867745076014,
+  "tree_kerb": 0.4900200869587327,
+  "tree_truly_empty": 0.042819750011530835,
+  "tree_found": 0.06952557477720363,
+  "gain": 0.29143337151389426,
+  "photos_kerb": 0.29730111509460083,
+  "photos_truly_empty": 0.7414879362937482,
+  "photos_found": 0.7304444694076238,
+  "canopy_kerb": 0.467000601761211,
+  "canopy_truly_empty": 0.45815486993345433,
+  "canopy_found": 0.7089511720212687,
+  "photos_miss_F": 0.11007659719103169,
+  "canopy_miss_G": 0.362418415696557,
+  "both_miss": 0.0462294193099374,
+  "both_silent_if_empty_E": 0.5702557477720362,
+  "dependence_K": 1.1588125367988023,
+  "eq3_if_independent": 0.8606985636317526
+ },
+ "all_128": {
+  "km": 537.897,
+  "by_chance": 0.33460867043318704,
+  "old_kerb": 0.5393969477427835,
+  "old_truly_empty": 0.5808885365685531,
+  "old_found": 0.9364058115954107,
+  "empty_kerb": 0.23047906941291735,
+  "empty_truly_empty": 0.834312033168245,
+  "empty_found": 0.5746756674167292,
+  "unsure_kerb": 0.3089178783298661,
+  "unsure_truly_empty": 0.3918130062708376,
+  "unsure_found": 0.36173014417868155,
+  "tree_kerb": 0.46060305225721654,
+  "tree_truly_empty": 0.046198492878102335,
+  "tree_found": 0.06359418840458927,
+  "gain": 0.2534234965996919,
+  "photos_kerb": 0.3350251070372209,
+  "photos_truly_empty": 0.7499292488166518,
+  "photos_found": 0.75086257188099,
+  "canopy_kerb": 0.48600940328724646,
+  "canopy_truly_empty": 0.4870305979198464,
+  "canopy_found": 0.7073978387087813,
+  "photos_miss_F": 0.12591083841838216,
+  "canopy_miss_G": 0.37467869196897563,
+  "both_miss": 0.05739120230671226,
+  "both_silent_if_empty_E": 0.5746756674167292,
+  "dependence_K": 1.2165310883786813,
+  "eq3_if_independent": 0.8596643066437017
+ },
+ "hidden_trees": {
+  "Amsterdam, 40 new": {
+   "under_6_m": 0.4391180342255375,
+   "m_6_to_9": 0.2603115401491882,
+   "over_9_m": 0.20096533567354102,
+   "more_than_8_m_from_street_line": 0.5479376919701624
+  },
+  "Amsterdam, first 40": {
+   "under_6_m": 0.34063745019920316,
+   "m_6_to_9": 0.36135458167330675,
+   "over_9_m": 0.1607569721115538,
+   "more_than_8_m_from_street_line": 0.501195219123506
+  },
+  "Amsterdam, further 40": {
+   "under_6_m": 0.37930434782608696,
+   "m_6_to_9": 0.288695652173913,
+   "over_9_m": 0.16747826086956522,
+   "more_than_8_m_from_street_line": 0.4678260869565217
+  }
+ }
+}
