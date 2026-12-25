@@ -153,9 +153,9 @@ LL = {'Accept-Crs': 'EPSG:4326'}; around = [c for c, a in AREA.items() if near.i
 
 def pages(ds, **par):
     out, k = [], 1
-    while True:
-        a = next(iter(get_json(CITY + f'bomen/{ds}/', params={**par, '_pageSize': 1000, 'page': k}, headers=LL)['_embedded'].values())); out += a; k += 1
-        if len(a) < 1000: return out
+    while True:                                                                      # follows the server's own link: a page after the last one is an error
+        a = get_json(CITY + f'bomen/{ds}/', params={**par, '_pageSize': 1000, 'page': k}, headers=LL); out += next(iter(a['_embedded'].values())); k += 1
+        if not (a['_links'].get('next') or {}).get('href'): return out
 
 
 def table(rows, fields):
@@ -182,7 +182,7 @@ def photo(i):
     """One panorama at the size the detector was trained on, turned to the driving direction; None if it cannot be had."""
     for _ in range(2):
         try:
-            b = get(PH.url[i], tries=5).content; a = cv2.imdecode(np.frombuffer(b, np.uint8), cv2.IMREAD_COLOR)
+            b = get(PH.url[i], tries=5).content; a = cv2.imdecode(np.frombuffer(b, np.uint8), cv2.IMREAD_COLOR) if b else None
             if a is None or a.shape[1] != 2 * a.shape[0]: continue
             if PH.role[i] == 'test': open(os.path.join(TMP, f'{i}.jpg'), 'wb').write(b)
             return np.roll(cv2.resize(a, (L.W, L.H), interpolation=cv2.INTER_AREA), int(PH['shift'][i]), axis=1)
