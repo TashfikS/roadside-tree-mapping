@@ -1,11 +1,10 @@
 # Roadside tree mapping from street-level images
 
-Code, labels, protocol files and results for the paper
+Code, labels, rules fixed in advance and results of a study that maps street trees, and the kerb where they are missing, from street
+photos: in Pasadena (USA), in Amsterdam (Netherlands) and along the Dhaka–Chattogram highway (Bangladesh).
 
-> **Validated roadside tree and planting-gap maps from street-level images using camera-height geometry, and a transfer test with crowd-sourced photos of the Dhaka–Chattogram highway.**
-> S.M. Tasfik Us Salahin, Fatema Mehnaz, Anima Zaman, Kanak Barua, Md Shahriar Mahbub.
-> Independent researchers, Dhaka, Bangladesh (first four authors); Department of Computer Science and Engineering,
-> Ahsanullah University of Science and Technology, Dhaka, Bangladesh (Md Shahriar Mahbub).
+S.M. Tasfik Us Salahin, Fatema Mehnaz, Anima Zaman and Kanak Barua (independent researchers, Dhaka, Bangladesh); Md Shahriar Mahbub
+(Department of Computer Science and Engineering, Ahsanullah University of Science and Technology, Dhaka, Bangladesh).
 
 ![Data, method and answer keys at a glance](figures/fig_overview.png)
 
@@ -19,7 +18,9 @@ the empty kerb length between trees. Every output is checked against an independ
 | Trunk-base point | reviewed reference points | 20–22 px vs 53–60 px for the box bottom |
 | Map positions (Pasadena test area) | 10,662 city-inventory records | AP@4 m 0.640 (95 % interval 0.573–0.688) |
 | Distance from one phone photo (Bangladesh) | 22 ARuler field measurements | median error 2.3 m (1.4 m after scale correction) |
-| Planting gaps (Pasadena) | city inventory | 49 % of flagged length truly empty (17 % by chance) |
+| Empty kerb from photos alone (Pasadena / Amsterdam) | city records | 49 % / 55 to 63 % of what the map calls empty is truly empty |
+| **Empty kerb, photos and a satellite map both silent** (Amsterdam, 40 new neighbourhoods, rules published before) | city tree register | **82 % truly empty** (95 % interval 76–88) |
+| Distances without surveyed trees (Amsterdam) | city tree register | computed / surveyed 1.02, median error 0.8 m |
 | Highway transfer (Mapillary photos) | 356 marked trees | 59 % found → tree density per km (rule fixed in advance) |
 | Highway tree density | satellite canopy height map | Spearman ρ = 0.48 over 128 km |
 
@@ -28,7 +29,9 @@ the empty kerb length between trees. Every output is checked against an independ
 ```
 src/            pipeline and experiment scripts (geometry, merging, gaps, Pasadena, Mapillary, highway, VLM, heat)
 kaggle_jobs/    GPU training and inference jobs (templates + builder that embeds the split and labels)
-figures/        scripts that redraw Figures 1–3 from results/ (outputs are committed)
+amsterdam_test/ test in a second city and the three labels tree / empty / unsure: rules, code, results
+paper_figures/  scripts that draw the figures of the current manuscript from the result files
+figures/        figures of the earlier manuscript (outputs are committed)
 data/           labels and splits made for this study (see data/README.md)
 results/        result tables read by the figure scripts and quoted in the paper (see results/README.md)
 protocols/      dated decision rules written before each result, with their amendments
@@ -68,7 +71,10 @@ Trained weights are attached to the [GitHub release](https://github.com/TashfikS
 (file names and SHA-256 checksums in [`weights.md`](weights.md)): the Bangladesh trunk-base model (YOLO11m-pose),
 the two Pasadena detectors and the three highway models.
 
-## Reproducing the paper
+## Reproducing the results
+
+Start with [`amsterdam_test/`](amsterdam_test/) for Amsterdam and the three labels, and [`paper_figures/`](paper_figures/) for the figures. The table
+below covers Pasadena and Bangladesh; its section, table and figure numbers are those of the earlier manuscript.
 
 Run scripts from a scratch folder so that intermediate files stay out of the repository:
 
