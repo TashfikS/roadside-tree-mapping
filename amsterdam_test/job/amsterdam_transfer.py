@@ -49,6 +49,16 @@ def get(url, tries=7, **kw):
     raise RuntimeError(f'{url[:140]} -> {err}')
 
 
+def get_json(url, tries=8, **kw):
+    """The same for data: asks again when a reply is not valid JSON, as happens when the server fails while it is answering."""
+    for k in range(tries):
+        r = get(url, **kw)
+        try: return r.json()
+        except ValueError: err = f'a reply of {len(r.content)} bytes that is not data: {r.text[:100]!r}'
+        log('  asking again after', err); time.sleep(min(60, 2 ** k))
+    raise RuntimeError(f'{url[:140]} -> {err}')
+
+
 def many(fn, items, workers=4):
     with cf.ThreadPoolExecutor(workers) as ex: return list(ex.map(fn, items))
 
@@ -69,13 +79,13 @@ def north_of(lon, lat):
 
 
 log('neighbourhoods and streets')
-j = get(CITY + 'gebieden/buurten/', params={'eindGeldigheid[isnull]': 'true', '_pageSize': 1000}).json()['_embedded']['buurten']
+j = get_json(CITY + 'gebieden/buurten/', params={'eindGeldigheid[isnull]': 'true', '_pageSize': 1000})['_embedded']['buurten']
 AREA = {b['code']: dict(id=b['identificatie'], name=b['naam'], geom=shape(b['geometrie']).buffer(0)) for b in j}
 ROLE = {c: r for r in CODES for c in CODES[r]}; missing = [c for c in ROLE if c not in AREA]
 assert not missing, f'neighbourhoods not found: {missing}'
 seg, url, par, raw = [], ROADS, dict(f='json', limit=1000, gme_naam='Amsterdam', crs='http://www.opengis.net/def/crs/EPSG/0/28992'), 0
 while url:
-    g = get(url, params=par).json(); par = None; raw += len(g['features'])
+    g = get_json(url, params=par); par = None; raw += len(g['features'])
     for f in g['features']:
         a = f['properties']
         if a['wegbehsrt'] != 'G' or a['bst_code'] not in L.STREET_TYPES or not a['stt_naam']: continue
@@ -113,7 +123,7 @@ def photos_of(nb):
     lon, lat = TO_LL.transform([lo[0], lo[0], hi[0], hi[0]], [lo[1], hi[1], lo[1], hi[1]])
     url, par, rows = PHOTOS, dict(bbox=f'{min(lon):.6f},{min(lat):.6f},{max(lon):.6f},{max(lat):.6f}', srid=4326, tags='mission-2025,surface-land', page_size=5000), []
     while url:
-        g = get(url, params=par).json(); par = None
+        g = get_json(url, params=par); par = None
         for a in g['_embedded']['panoramas']:
             if a['heading'] or a['pitch'] or a['roll']: continue                     # only levelled, north-centred images
             rows.append((a['pano_id'], a['timestamp'][:10], a['geometry']['coordinates'][0], a['geometry']['coordinates'][1], a['_links']['equirectangular_small']['href']))
@@ -144,7 +154,7 @@ LL = {'Accept-Crs': 'EPSG:4326'}; around = [c for c, a in AREA.items() if near.i
 def pages(ds, **par):
     out, k = [], 1
     while True:
-        a = next(iter(get(CITY + f'bomen/{ds}/', params={**par, '_pageSize': 1000, 'page': k}, headers=LL).json()['_embedded'].values())); out += a; k += 1
+        a = next(iter(get_json(CITY + f'bomen/{ds}/', params={**par, '_pageSize': 1000, 'page': k}, headers=LL)['_embedded'].values())); out += a; k += 1
         if len(a) < 1000: return out
 
 
